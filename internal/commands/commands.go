@@ -29,7 +29,7 @@ func Map(s *state.State) error {
 	if s.NextLocationAreaPage == nil {
 		return errors.New("you're on the last page")
 	}
-	page, err := api.GetNamedResultsPage(*s.NextLocationAreaPage)
+	page, err := api.GetNamedResultsPage(*s.NextLocationAreaPage, s.GetCache())
 	if err != nil {
 		return err
 	}
@@ -45,7 +45,7 @@ func Mapb(s *state.State) error {
 	if s.PrevLocationAreaPage == nil {
 		return errors.New("you're on the first page")
 	}
-	page, err := api.GetNamedResultsPage(*s.PrevLocationAreaPage)
+	page, err := api.GetNamedResultsPage(*s.PrevLocationAreaPage, s.GetCache())
 	if err != nil {
 		return err
 	}
