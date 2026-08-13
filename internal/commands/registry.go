@@ -6,7 +6,7 @@ import (
 
 type CLIcommand struct {
 	Description string
-	Callback func(state *state.State) error
+	Callback func(state *state.State, args ...string) error
 }
 
 func Get() map[string]CLIcommand {
@@ -15,5 +15,8 @@ func Get() map[string]CLIcommand {
 		"exit": { Description: "Exit the Pokedex", Callback: Exit, },
 		"map": { Description: "Show next 20 location areas", Callback: Map, }, 
 		"mapb": { Description: "Show previous 20 location areas", Callback: Mapb, }, 
+		"explore": { Description: "Explore possible encounters in an area, provide area name as arg", Callback: Explore, }, 
+		"catch": { Description: "catch <name>: try to catch Pokemon", Callback: Catch, }, 
+		"inspect": { Description: "inspect <name>: show stats of Pokemon if it was already cought", Callback: Inspect, }, 
 	}
 }
