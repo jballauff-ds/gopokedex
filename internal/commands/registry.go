@@ -18,5 +18,6 @@ func Get() map[string]CLIcommand {
 		"explore": { Description: "Explore possible encounters in an area, provide area name as arg", Callback: Explore, }, 
 		"catch": { Description: "catch <name>: try to catch Pokemon", Callback: Catch, }, 
 		"inspect": { Description: "inspect <name>: show stats of Pokemon if it was already cought", Callback: Inspect, }, 
+		"pokedex": { Description: "Show all Pokedex entries", Callback: Pokedex, }, 
 	}
 }

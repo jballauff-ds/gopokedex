@@ -85,13 +85,13 @@ func Catch(s *state.State, args ...string) error {
 	}
 	if logic.CatchPokemon(pokemon.BaseExperience) {
 		fmt.Printf("%s was caught!\n", args[0])
+		fmt.Println("You may now inspect it with the inspect command.")
 		s.AddPokemon(pokemon)
 	} else {
 		fmt.Printf("%s escaped!\n", args[0])
 	}
 	return nil
 }
-
 
 func Inspect(s *state.State, args ...string) error {
 	if len(args) < 1 {
@@ -102,5 +102,13 @@ func Inspect(s *state.State, args ...string) error {
 		return errors.New("You have not cought this Pokemon yet")
 	}
 	logic.ShowPokemon(pokemon)
+	return nil
+}
+
+func Pokedex(s *state.State, args ...string) error {
+	fmt.Println("Your Pokedex:")
+	for name, _ := range s.Pokedex {
+		fmt.Printf("\t- %s\n", name)
+	}
 	return nil
 }
